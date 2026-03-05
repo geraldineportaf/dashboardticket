@@ -1,0 +1,5 @@
+{
+  "token": "PUT_BOT_TOKEN_HERE",
+  "prefix": "!",
+  "adminRole": "ADMIN_ROLE_ID"
+}

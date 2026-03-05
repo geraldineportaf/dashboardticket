@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bot Dashboard</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white}
+.container{width:900px;margin:auto}
+.card{background:#1e293b;padding:20px;margin:20px;border-radius:10px}
+button{padding:10px 20px;background:#3b82f6;color:white;border:none;border-radius:5px}
+input{padding:10px;width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Bot Dashboard</h1>
+
+<div class="card">
+<h2>Create Command</h2>
+
+<input id="name" placeholder="command name">
+<input id="response" placeholder="response">
+
+<button onclick="createCommand()">Create</button>
+
+</div>
+
+<div class="card">
+<h2>Commands</h2>
+<ul id="commands"></ul>
+</div>
+
+</div>
+
+<script>
+
+async function loadCommands(){
+    const res = await fetch('/api/commands');
+    const data = await res.json();
+
+    const list = document.getElementById('commands');
+    list.innerHTML='';
+
+    data.forEach(c=>{
+        const li=document.createElement('li');
+        li.innerText=c.name + " -> " + c.response;
+        list.appendChild(li);
+    });
+}
+
+async function createCommand(){
+
+    const name=document.getElementById('name').value;
+    const response=document.getElementById('response').value;
+
+    await fetch('/api/commands',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name,response})
+    });
+
+    loadCommands();
+}
+
+loadCommands();
+
+</script>
+
+</body>
+</html>
